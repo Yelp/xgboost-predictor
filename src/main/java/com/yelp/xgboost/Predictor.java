@@ -162,13 +162,15 @@ public class Predictor implements Serializable {
   }
 
   /**
-   * Convert margin value to transformed prediction.
+   * Converts margin-space values, as {@link #predictRaw(FVec, int)} returns them, to the
+   * objective's prediction space, as {@link #predict(FVec, int)} returns them. A caller that needs
+   * both outputs scores the trees once with {@code predictRaw} and derives the prediction here.
    *
-   * @param rawPreds raw prediction (margin-space) values
-   * @return prediction values
+   * @param rawPreds raw prediction (margin-space) values, left unchanged
+   * @return transformed prediction values, in a new array
    */
-  float[] predTransform(float[] rawPreds) {
-    return obj.predTransform(rawPreds);
+  public float[] predTransform(float[] rawPreds) {
+    return obj.predTransform(rawPreds.clone());
   }
 
   /**

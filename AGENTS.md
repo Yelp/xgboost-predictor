@@ -12,6 +12,7 @@ Owned by Yelp.
   [xgboost-predictor-java](https://github.com/komiya-atsushi/xgboost-predictor-java)).
   - `Predictor` — public API. `predict`/`predictSingle` (objective-transformed), `predictRaw`/
     `predictSingleRaw` (margin space), `predictLeaf`; each takes an optional `ntreeLimit`.
+    `predTransform` maps a `predictRaw` result to `predict` space without rescoring.
   - `FVec` — public feature-vector interface with static factories (`fromArray`, `fromMap`,
     `fromArrayWithZeroAsMissing`, `fromSparse`).
   - `gbm/`, `tree/`, `learner/` — booster, trees, objective transforms.

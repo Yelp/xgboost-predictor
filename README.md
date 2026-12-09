@@ -51,7 +51,7 @@ and start from there. The code is in `src/demo/java`.
 ## Coordinates
 
 ```
-com.yelp:xgboost-predictor:1.0.2
+com.yelp:xgboost-predictor:1.0.3
 ```
 
 ## Usage
@@ -90,6 +90,8 @@ rather than to the row width.
 
 For raw margin-space scores instead of the objective-transformed prediction, use `predictRaw` (or
 `predictSingleRaw` for single-value models) in place of `predict`.
+When you need both, score once with `predictRaw` and pass the result to `predTransform`, which
+returns what `predict` would, without walking the trees a second time.
 
 ## Build
 
